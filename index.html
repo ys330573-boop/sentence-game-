@@ -3650,6 +3650,24 @@ body.dev-paused-ui #devPauseVeil{ display:flex; position:fixed; inset:0; z-index
 .mg-stage.mg-body{ position:fixed !important; inset:0 !important; width:100vw; height:100vh; height:100dvh; z-index:9000; background:#0f2a1a; margin:0; padding:0; }
 .mg-stage.mg-body .mg-frame{ position:absolute; inset:0; width:100% !important; height:100% !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
 
+/* ---------------------------------------------------------------- [v24] the cover: the user's monkey on the branch ----
+   The user, 2026-12-30: «Baby Monkey Eating a Banana.png ... cover page bg ... सेंटेंस वुडन थीम में उस पर लटक जाए, किड
+   फ्रेंडली ... कुछ भी ओवरलैप नहीं». The card shows the picture, cut to the card's own shape (1229 x 646,
+   _build/assets_tools/prepare_cover_bg_v24.py): the monkey sits at its left (x <= 310), the branch runs at y ~260 to
+   x ~1060, two leaves at its tip. The engine's vine and second monkey are hidden; the four wooden word boards hang on
+   ropes from the picture's branch, right of the monkey; the title sits in the free sky right of the monkey, above the
+   leaves. Card px. Nothing touches: title 40..140, branch 252..270, boards 308..~405, Play 488..640, Swifty x < 190. */
+.start-gate .sg-card{ background:#D6FCD8 url("assets/Images/cover_monkey_bg.webp") center / 100% 100% no-repeat !important; }
+.start-gate .sg-card .sg-title, .start-gate .sg-card .sg-title.compact{ left:330px !important; right:160px !important; top:40px !important; }   /* centred over the boards (x ~700) */
+.start-gate .sg-card #sgHero{ left:340px !important; top:0 !important; width:720px !important; height:460px !important; transform:none !important; }
+.start-gate .sg-card #sgHero .jl-wrap{ width:100%; height:100%; }
+.start-gate .sg-card #sgHero .jl-vine, .start-gate .sg-card #sgHero img.jl-monkey{ display:none !important; }
+.start-gate .sg-card #sgHero .jl-boards{ top:260px; gap:22px; }
+.start-gate .sg-card #sgHero .jl-board{ margin-top:48px; padding:14px 22px; min-width:150px; transform-origin:50% -47px; }
+.start-gate .sg-card #sgHero .jl-board::before, .start-gate .sg-card #sgHero .jl-board::after{ top:-52px; height:52px; width:6px;
+  background:linear-gradient(90deg,#5e3a16,#8a5a26 50%,#5e3a16); }
+.start-gate .sg-card #sgHero .jl-board > span{ font-size:50px; }
+
 </style>
 </head>
 <body class="is-start">

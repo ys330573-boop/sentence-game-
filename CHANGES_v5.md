@@ -428,3 +428,14 @@ This applies to G6 only. The words, voice lines, hint ladder, analytics and auto
 - The word pieces and the filled places are blue (gradient #5b9cf0 → #2f6fd0, border #1f56b0, white text; a word being read turns yellow) so they stand out on the orange door; the empty keyhole plates stay gold. Pieces and places are still the same size (176×84).
 - The pieces sit just under the door, centred (tray y 634 → 598, centred on 666.5).
 - `test_play.py` RESULT PASS, 0 console errors. Only the game file changed. Shots: `_build/shots/v22/`.
+
+## v23 (2026-12-30) · game: the start panel is gone
+- The «वाक्य की छलाँग / … / शुरू करें ▶» panel is removed (HTML, CSS, the start line's call, the window's dim/blur layer `#bleedDim` that went with it).
+- In the lesson: the game shows the journey-map picture while the lesson says its own line, then (on `swiftee:intro`) opens the journey map straight away; taps before that are ignored there so nothing talks over the lesson. Opened on its own: it starts by itself (or on the first tap). `?level=N` (dev) unchanged.
+- The start line «स्विफ्टी को अपने घर जाना है…» is no longer played (the map's own line says the same); its clip stays on disk.
+- `_tools/test_play.py` / `preview_worlds.py` updated (no start button; checks: no panel, silent and no map before the intro, the map after it). `test_play.py` RESULT PASS, 0 console errors; in the lesson (slide 11) no panel, the map opens after the lesson's line with Swiftee speaking. Only the game file changed. Shots: `_build/shots/v23/`.
+
+## v24 (2026-12-30) · the cover: the user's monkey picture, the sentence boards hang from its branch
+- The cover card shows «Baby Monkey Eating a Banana.png» (`assets/Images/cover_monkey_bg.webp`, cut to the card's shape 1229×646 from the top by `_build/assets_tools/prepare_cover_bg_v24.py`, so nothing is stretched).
+- The engine's own vine and its second monkey are hidden; the four wooden boards «बंदर | केला | खाता | है।» hang on ropes from the picture's branch (y 260), right of the monkey, still swinging gently; the title sits in the free sky right of the monkey, centred over the boards. Measured in card px, nothing overlaps: monkey x ≤ 310, title 480–919 × 22–157, branch 252–270, boards 361–1043 × 305–404, Play 536–693 × 485–643, Swifty x ≤ 184.
+- Not rebuilt (the user asked): the CSS block `[v24]` was appended to `_build/v5_layer.css` and the same block inserted at the same place in `index.html` and `HI03H05_L02_S04.html` (still byte-identical), so a later build gives the same page. Checked at 1333×750 and 1717×920, Play → the next page, 0 console errors. Shots: `_build/shots/v24/`.

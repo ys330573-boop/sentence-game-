@@ -40,13 +40,6 @@ body{ font-family:var(--font-hi); }
 #bleed{ position:absolute; left:50%; top:50%; width:1333px; height:750px; z-index:0; pointer-events:none;
   transform:translate(-50%,-50%) scale(var(--scale)); transform-origin:50% 50%; }
 #bleed img{ position:absolute; display:block; object-fit:fill; transform-origin:50% 50%; }
-/* the start panel's dim + soft backdrop is drawn here, over the whole window in one layer (the panel itself has none
-   any more): two layers meeting at the stage's edge would leave a hairline there */
-#bleed{ transition:filter .45s ease; }
-#bleed.dim{ filter:blur(3px); }
-#bleedDim{ position:fixed; inset:0; z-index:0; pointer-events:none; background:rgba(12,40,24,.42); opacity:0; transition:opacity .45s ease; }
-#bleedDim.dim{ opacity:1; }
-#overlay{ background:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 button{ font-family:inherit; }
 img{ -webkit-user-drag:none; }
 
@@ -286,7 +279,7 @@ img{ -webkit-user-drag:none; }
 .journey-guide{ position:absolute; left:14px; bottom:0; z-index:6; pointer-events:none; }
 .journey-guide-sprite{ width:203.571429px; height:219.642857px; background:url("assets/img/swifty_intro_speech_v2_strip.webp") 0 0/1500% 100% no-repeat; }
 
-/* ---------------------------------------------------------------- effects, speaker, start panel, end */
+/* ---------------------------------------------------------------- effects, speaker, end */
 #fx{ position:absolute; inset:0; z-index:45; pointer-events:none; overflow:hidden; }
 .spark{ position:absolute; width:18px; height:18px; margin:-9px 0 0 -9px; background:#FFD23F;
   clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:spark .8s ease-out forwards; }
@@ -302,37 +295,21 @@ img{ -webkit-user-drag:none; }
 #spk.talking .wave{ animation:wave .6s ease-in-out infinite alternate; }
 @keyframes spkPulse{ from{ box-shadow:0 4px 0 #4A290E, 0 0 0 0 rgba(255,236,150,.8); } to{ box-shadow:0 4px 0 #4A290E, 0 0 0 10px rgba(255,236,150,0); } }
 @keyframes wave{ from{ opacity:.35; } to{ opacity:1; } }
-#overlay{ position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-  background:rgba(12,40,24,.42); backdrop-filter:blur(3px); transition:opacity .45s ease; }
-#overlay.hide{ opacity:0; pointer-events:none; }
-.panel{ position:relative; width:1000px; height:470px; border-radius:36px; display:flex; align-items:center;
-  background:linear-gradient(#FFF9E8,#FFEFC9); border:6px solid #8A5A2B; box-shadow:0 10px 0 #5E3A17, 0 26px 40px rgba(0,0,0,.35);
-  animation:panelIn .55s cubic-bezier(.3,1.4,.5,1); }
-@keyframes panelIn{ from{ transform:scale(.8) translateY(30px); opacity:0; } to{ transform:none; opacity:1; } }
-.panel .panel-sw{ width:330px; height:330px; object-fit:contain; margin:0 4px 0 22px; flex:none; }
-.panel .pbody{ flex:1; padding:0 46px 0 6px; display:flex; flex-direction:column; align-items:flex-start; }
-.panel h1{ margin:0 0 10px; color:#7A3E10; font-weight:800; font-size:62px; line-height:1.1; padding-top:8px; text-shadow:0 3px 0 #F4C77A; }
-.panel p{ margin:0 0 26px; color:#3E2A14; font-weight:700; font-size:28px; line-height:1.42; }
-#startBtn{ font-weight:800; font-size:38px; line-height:1; color:#fff; padding:18px 44px 12px; border-radius:46px; cursor:pointer;
-  border:4px solid #1F5E22; background:linear-gradient(#6CCB5F,#2E8B32); box-shadow:0 7px 0 #1C5A20, 0 12px 18px rgba(0,0,0,.25);
-  text-shadow:0 2px 0 #1C5A20; animation:btnBreathe 1.6s ease-in-out infinite alternate; }
-#startBtn:active{ transform:translateY(5px); box-shadow:0 2px 0 #1C5A20; }
-@keyframes btnBreathe{ from{ transform:scale(1); } to{ transform:scale(1.05); } }
 #endBubble{ position:absolute; left:50%; top:640px; z-index:46; transform:translateX(-50%); padding:18px 40px 12px;
   border-radius:30px; background:#FFF9E8; border:5px solid #8A5A2B; box-shadow:0 7px 0 #5E3A17, 0 16px 26px rgba(0,0,0,.25);
   color:#6B3510; font-weight:800; font-size:40px; line-height:1.2; white-space:nowrap; display:none; }
 #endBubble.show{ display:block; animation:panelIn .55s cubic-bezier(.3,1.4,.5,1); }
+@keyframes panelIn{ from{ transform:scale(.8) translateY(30px); opacity:0; } to{ transform:none; opacity:1; } }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 #measure{ position:absolute; left:-9999px; top:0; visibility:hidden; white-space:nowrap; font-weight:800; font-size:100px; line-height:1.2; }
 @media (prefers-reduced-motion:reduce){
-  .card, .slot, .journey-landmark, .journey-ring, #startBtn{ animation:none !important; }
+  .card, .slot, .journey-landmark, .journey-ring{ animation:none !important; }
   .journey-map.is-zoom{ transition:none; }
 }
 </style>
 </head>
 <body>
 <div id="bleed" aria-hidden="true"></div>
-<div id="bleedDim" aria-hidden="true"></div>
 <div id="stage" aria-label="वाक्य की छलाँग" data-scene="">
   <div id="sceneHost"></div>
   <div id="tray" aria-label="शब्द"></div>
@@ -343,16 +320,6 @@ img{ -webkit-user-drag:none; }
       <path class="wave" d="M22 11c2 2.6 2 7.4 0 10" stroke="#5A3212" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="wave" d="M25.5 7.5c4 4.6 4 12.4 0 17" stroke="#5A3212" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
   </button>
-  <div id="overlay">
-    <div class="panel" role="dialog" aria-labelledby="pTitle">
-      <img class="panel-sw" src="assets/img/new_landing_swiftee_anim.webp" alt="" draggable="false">
-      <div class="pbody">
-        <h1 id="pTitle"></h1>
-        <p id="pStory"></p>
-        <button id="startBtn" type="button">शुरू करें ▶</button>
-      </div>
-    </div>
-  </div>
   <span id="measure" aria-hidden="true"></span>
   <div class="sr" id="live" role="status" aria-live="polite"></div>
 </div>
@@ -442,7 +409,7 @@ const GAME = /*@@GAME_DATA@@*/{"title":"वाक्य की छलाँग",
 const D = GAME;
 const $ = (s, r = document) => r.querySelector(s);
 const stage = $("#stage"), host = $("#sceneHost"), tray = $("#tray"), fx = $("#fx");
-const spk = $("#spk"), overlay = $("#overlay"), startBtn = $("#startBtn"), measureEl = $("#measure");
+const spk = $("#spk"), measureEl = $("#measure");
 const IN_FRAME = (()=>{ try{ return window.parent && window.parent !== window; }catch(e){ return true; } })();
 const W = 1333, H = 750;
 const IMG = "assets/img/", ADV = "assets/img/adventure/";
@@ -450,7 +417,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 /* [dev] ?dev=1 (set by the lesson's dev bar): the pause kit above holds this page's clocks; the lesson's ⏸ sends swiftee:dev-pause.
-   ?level=N (1..6, the dev bar's «🎮 गेम लेवल»): no start panel and no map, sentence N starts straight in its scene */
+   ?level=N (1..6, the dev bar's «🎮 गेम लेवल»): no map, sentence N starts straight in its scene */
 const DEVQ = new URLSearchParams(location.search);
 const DEVK = DEVQ.has("dev") && typeof window.devPauseKit === "function" ? window.devPauseKit(window) : null;
 
@@ -464,7 +431,7 @@ window.addEventListener("resize", fit); fit();
    screen's map), mirrored across the stage's left / right / top / bottom edges and corners. Checked 5x a second: a
    string compare, the pictures change only when the backdrop does. */
 const Bleed = (()=>{
-  const host = $("#bleed"), dimEl = $("#bleedDim"); let last = "";
+  const host = $("#bleed"); let last = "";
   const parts = [[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]].map(([dx, dy]) => {
     const im = document.createElement("img"); im.alt = ""; im.draggable = false; im.decoding = "async";
     if(!dx && !dy) im.className = "c";   // the centre copy: under the stage itself
@@ -478,9 +445,6 @@ const Bleed = (()=>{
     const art = stage.querySelector(".journey-map .journey-map-art"), bg = stage.querySelector("#sceneHost .adv-bg");
     const el = art || bg;
     if(el && el.complete !== false && el.offsetWidth){ src = el.currentSrc || el.src; b = box(el); }
-    const ov = document.getElementById("overlay");
-    const dim = !!(ov && ov.isConnected && !ov.classList.contains("hide"));
-    host.classList.toggle("dim", dim); dimEl.classList.toggle("dim", dim);
     const key = src + "|" + b.x + "," + b.y + "," + b.w + "," + b.h;
     if(key === last) return; last = key;
     const O = 2;   // each copy reaches 2px under the stage: no hairline of the dark page at the seam when scaled
@@ -494,8 +458,6 @@ const Bleed = (()=>{
     });
   }
   sync(); setInterval(sync, 200);
-  const ov = document.getElementById("overlay");   // the start panel shows / hides: dim at once, not on the next check
-  if(ov && window.MutationObserver) new MutationObserver(sync).observe(ov, { attributes:true, attributeFilter:["class"] });
   return { sync };
 })();
 function stageScale(){ return stage.getBoundingClientRect().width / W || 1; }
@@ -678,7 +640,7 @@ function swiftyFaceStep(sprite, from, to){
   sprite.dataset.facing = Math.abs(dy) > Math.abs(dx) * .7 ? (dy < 0 ? "back" : "front") : (dx < 0 ? "left" : "right");
 }
 
-/* intro (once, after the start panel): the house glows, Swiftee says the goal, the six stops ring up 1..6 */
+/* intro (once, when the game starts): the house glows, Swiftee says the goal, the six stops ring up 1..6 */
 function journeyIntro(map, later, done){
   map.classList.add("is-intro");
   const rings = JOURNEY_RINGS.map(([x, y, r], i) => { const e = document.createElement("span"); e.className = "journey-ring"; e.setAttribute("aria-hidden", "true");
@@ -963,7 +925,7 @@ function slotAt(x, y){
 const S = {
   phase:"start",      // start | play | end
   r:0, cards:[], placed:[], wrong:[], hint3:null, hint3Used:false,
-  busy:true, pendingTap:null, startSpoken:false, instrKey:"start"
+  busy:true, pendingTap:null, devHold:false, instrKey:"start"
 };
 const live = $("#live");
 const river = () => D.rivers[S.r];
@@ -1314,44 +1276,30 @@ async function goHome(){
   window.__vakyaDone = true;
 }
 
-/* ---------------------------------------------------------------- start panel, intro, speaker */
-$("#pTitle").textContent = D.title;
-$("#pStory").textContent = D.lines.start;
+/* ---------------------------------------------------------------- start, intro, speaker
+   v23: no start panel (the user's request). In the lesson the game waits for swiftee:intro (posted after the lesson's own
+   line) and then opens the journey map at once; opened on its own it starts by itself (or on the first tap). */
 let audioUnlocked = false;
 function unlockAudio(){ audioUnlocked = true; }
-async function speakStart(){
-  if(S.phase !== "start") return;
-  Voice.stop();
-  const ok = await Voice.say("start");
-  if(ok) S.startSpoken = true;
-}
 const fontsReady = (document.fonts && document.fonts.load) ? document.fonts.load("800 40px 'Baloo 2'").catch(()=>{}) : Promise.resolve();
 function startGame(){
-  if(S.phase !== "start") return;
+  if(S.phase !== "start" || S.devHold) return;
   Voice.stop();
   S.phase = "play"; S.instrKey = "instr"; S.busy = true;
-  overlay.classList.add("hide");
-  sfx("sfx_tap"); Music.enable();
-  setTimeout(() => overlay.remove(), 500);
+  Music.enable();
   (async () => {
     await fontsReady;
-    await sleep(300);
     await showMap(0, { beforeLeave: () => prepareStop(0) });
     await beginStop(0);
   })();
 }
-startBtn.addEventListener("click", e => { e.stopPropagation(); unlockAudio(); startGame(); });
-startBtn.addEventListener("pointerdown", e => e.stopPropagation());
-/* opened directly (no lesson around it): the first tap anywhere speaks the start line */
-stage.addEventListener("pointerdown", e => {
-  const first = !audioUnlocked; unlockAudio();
-  if(e.target && e.target.closest && e.target.closest("#startBtn, #spk")) return;   // those buttons do their own thing
-  if(S.phase === "start" && !S.startSpoken && (first || Voice.blocked) && !Voice.speaking) speakStart();
-}, true);
+/* opened on its own, a tap before the start starts it now (in the lesson only swiftee:intro does: a tap then would talk
+   over the lesson's own line) */
+stage.addEventListener("pointerdown", e => { unlockAudio(); if(S.phase === "start" && !IN_FRAME) startGame(); }, true);
 spk.addEventListener("click", e => {
   e.stopPropagation(); unlockAudio();
   if(Voice.speaking) return;
-  if(S.phase === "start"){ speakStart(); return; }
+  if(S.phase === "start"){ if(!IN_FRAME) startGame(); return; }
   if(S.phase === "play" && S.busy) return;
   Voice.say(S.instrKey);
 });
@@ -1359,7 +1307,7 @@ spk.addEventListener("pointerdown", e => e.stopPropagation());
 window.addEventListener("message", e => {
   const d = e.data;
   if(!d || typeof d !== "object") return;
-  if(d.type === "swiftee:intro" && S.phase === "start") speakStart();
+  if(d.type === "swiftee:intro" && S.phase === "start") startGame();
   if(d.type === "swiftee:dev-pause" && DEVK && e.source === window.parent) DEVK.set(!!d.on);
 });
 /* warm the cache for the first map and Swiftee */
@@ -1368,8 +1316,8 @@ window.addEventListener("message", e => {
 /* [dev] ?level=N: straight into sentence N (its scene's normal entrance: Swiftee walks in, the stop's line, the cards) */
 const DEV_LEVEL = (()=>{ const v = parseInt(DEVQ.get("level"), 10); return v >= 1 && v <= D.rivers.length ? v - 1 : -1; })();
 async function devStartAt(r){
-  S.phase = "play"; S.instrKey = "instr"; S.busy = true; S.startSpoken = true;
-  overlay.remove(); Bleed.sync(); Music.enable();
+  S.phase = "play"; S.instrKey = "instr"; S.busy = true;
+  Bleed.sync(); Music.enable();
   await fontsReady;
   const stop = STOP_OF[r];
   prepareStop(stop);
@@ -1377,9 +1325,9 @@ async function devStartAt(r){
   await beginStop(stop);
 }
 if(DEV_LEVEL >= 0) devStartAt(DEV_LEVEL);
-if(!IN_FRAME){
-  // standalone: try to speak at once; if the browser blocks it, the first tap does it
-  setTimeout(() => { if(S.phase === "start" && !Voice.speaking) speakStart(); }, 400);
+if(!IN_FRAME && DEV_LEVEL < 0){
+  // opened on its own: start by itself (if the browser blocks the voice, the map still runs; a tap also starts it)
+  fontsReady.then(() => setTimeout(startGame, 400));
 }
 
 /* read-only hooks for the automated test */
@@ -1391,13 +1339,13 @@ window.__vakya = {
   get stop(){ return G.el ? G.stop : -1; },
   /* dev preview only (_tools/preview_worlds.py): a stop's scene with sentence r dealt, no voice */
   async devScene(stop, r){
-    await fontsReady; overlay.style.display = "none"; if(mapDispose) mapDispose();
+    S.devHold = true; await fontsReady; if(mapDispose) mapDispose();
     S.phase = "play"; S.busy = true; buildScene(stop); S.r = r == null ? FIRST_OF[stop] : r; resetRiver(); buildSlots();
     G.el.classList.add("walked-in"); showClue(S.r); makeCards(); S.cards.forEach(c => c.el.style.visibility = ""); markNext();
   },
   devFill(k){ for(let s = 0; s < k; s++){ const i = river().orders[0][s], c = S.cards.find(x => x.i === i); if(c){ c.el.remove(); S.cards = S.cards.filter(x => x !== c); }
     S.placed[s] = i; G.slots[s].el.querySelector(".w").textContent = river().cards[i].t; G.slots[s].el.classList.add("filled"); } markNext(); },
-  devMap(level){ overlay.style.display = "none"; showMap(level, { still:true }); },
+  devMap(level){ S.devHold = true; showMap(level, { still:true }); },
   async devPayoff(stop){ await this.devScene(stop, LAST_OF[stop]); this.devFill(S.placed.length); await sleep(400); S.phase = "end"; payoff(stop); }
 };
 })();
