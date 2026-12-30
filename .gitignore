@@ -1,0 +1,6 @@
+# working files: not needed by the published lesson
+_build/
+Swiftee_Vakya_Chhalang/_tools/
+__pycache__/
+*.pyc
+t2bad_1.png
